@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>یک امتحان خاص برای تو ❤️</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Tahoma', sans-serif;
+            overflow: hidden;
+            /* بک‌گراند اولیه */
+            background-color: #ffe6f2;
+            background-image: url('https://images.unsplash.com/photo-1518192161696-19f66102a9a5?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 1.2s ease-in-out; /* تغییر بسیار نرم عکس */
+        }
+        
+        /* افکت شیشه‌ای فوق‌العاده واقعی (Glassmorphism) */
+        .glass-box {
+            background: rgba(255, 255, 255, 0.45); /* شفافیت شیشه */
+            backdrop-filter: blur(12px); /* میزان تاری پشت شیشه */
+            -webkit-backdrop-filter: blur(12px); /* پشتیبانی برای آیفون */
+            border: 1px solid rgba(255, 255, 255, 0.6); /* حاشیه براق شیشه */
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2); /* سایه نرم */
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .step { display: none; flex-direction: column; align-items: center; }
+        #step-0 { display: flex; }
+        
+        /* استایل متن‌ها برای خوانایی بهتر روی شیشه */
+        h1 { 
+            color: #b71540; /* رنگ سرخ تیره و عاشقانه */
+            font-size: 1.5rem; 
+            margin-bottom: 30px; 
+            line-height: 1.7; 
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8); /* سایه سفید برای خوانایی */
+        }
+        
+        .button-container {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            margin-top: 10px;
+        }
+        
+        button {
+            padding: 15px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        
+        .start-btn { background-color: #0984e3; font-size: 20px; padding: 15px 40px; margin-top: 10px; }
+        .yes-btn { background-color: #27ae60; position: absolute; right: 5px; }
+        .no-btn { background-color: #e74c3c; position: absolute; left: 5px; }
+        
+        #final-message { display: none; }
+        #final-message h2 { color: #e84393; margin-bottom: 15px; font-size: 26px; text-shadow: 1px 1px 2px rgba(255,255,255,0.8); }
+        #final-message p { color: #2d3436; font-size: 19px; line-height: 1.8; margin-bottom: 25px; font-weight: bold; text-shadow: 1px 1px 2px rgba(255,255,255,0.8); }
+        
+        .wa-link {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #25d366;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- مرحله 0 -->
+    <div id="step-0" class="step glass-box">
+        <h1>آماده هستی یک چند تا قول بتی تا بریم به سوال اصلی؟ 😉</h1>
+        <button class="start-btn" onclick="nextStep(1)">شروع کو 🚀</button>
+    </div>
+
+    <!-- مرحله 1 -->
+    <div id="step-1" class="step glass-box">
+        <h1>اولین قول: قول میتی که هیچ‌وقت مسیج‌هایمه دیر جواب نتی؟ 📱🥺</h1>
+        <div class="button-container">
+            <button class="yes-btn" onclick="nextStep(2)">قول میتم ❤️</button>
+            <button class="no-btn runaway">قول نمیتم 🏃‍♂️</button>
+        </div>
+    </div>
+
+    <!-- مرحله 2 -->
+    <div id="step-2" class="step glass-box">
+        <h1>دومین قول: قول میتی هر گپی که زدم بگی چشم و بهانه نیاری؟ 😌</h1>
+        <div class="button-container">
+            <button class="yes-btn" onclick="nextStep(3)">چشم، هرچی تو بگی 😍</button>
+            <button class="no-btn runaway">نی، اصلا! 😒</button>
+        </div>
+    </div>
+
+    <!-- مرحله 3 -->
+    <div id="step-3" class="step glass-box">
+        <h1>سومین قول: قول میتی که هر دو کوشش کنیم خفه نمانیم، و اگه قهر شدیم بخاطر اشتباه خود زودتر معذرت‌خواهی کنیم؟ 🥺</h1>
+        <div class="button-container">
+            <button class="yes-btn" onclick="nextStep(4)">قول میتم، قهر نمی‌مانیم ❤️</button>
+            <button class="no-btn runaway">نی، کینه می‌گیرم 🏃‍♀️</button>
+        </div>
+    </div>
+
+    <!-- مرحله 4 -->
+    <div id="step-4" class="step glass-box">
+        <h1>چهارمین قول: قول میتی که خنده‌هایت فقط برای مه باشه؟ 😊</h1>
+        <div class="button-container">
+            <button class="yes-btn" onclick="nextStep(5)">فقط برای تو می‌خندم ❤️</button>
+            <button class="no-btn runaway">نمیشه 🏃‍♀️</button>
+        </div>
+    </div>
+
+    <!-- مرحله 5 -->
+    <div id="step-5" class="step glass-box">
+        <h1>پنجمین قول: قول میتی که همیشه در کنارم باشی و هیچ‌وقت تنهایم نمانی؟ 🥺</h1>
+        <div class="button-container">
+            <button class="yes-btn" onclick="nextStep(6)">تا ابد پیشت می‌مانم 💍</button>
+            <button class="no-btn runaway">شاید برم 🏃‍♀️</button>
+        </div>
+    </div>
+
+    <!-- مرحله 6 -->
+    <div id="step-6" class="step glass-box">
+        <h1>ششمین قول: قول میتی وقتیکه مصروف هستی خبر بتی تا به تشویش نشوم، و وقتیکه کارت خلاص شد زودتر زنگ بزنی یا مسیج کنی؟ 📱⏰</h1>
+        <div class="button-container">
+            <button class="yes-btn" onclick="nextStep(7)">قول میتم، حتماً ❤️</button>
+            <button class="no-btn runaway">حوصله ندارم 🏃‍♀️</button>
+        </div>
+    </div>
+
+    <!-- مرحله 7: سوال نهایی -->
+    <div id="step-7" class="step glass-box">
+        <h1>آفرین! حالا راستشه بگو... مره دوست داری؟ 🥰</h1>
+        <div class="button-container">
+            <button class="yes-btn" onclick="showFinal()">بی‌نهایت دوستت دارم 😍</button>
+            <button class="no-btn runaway">دوست ندارم 😒</button>
+        </div>
+    </div>
+
+    <!-- پیام نهایی و دکمه واتس‌اپ -->
+    <div id="final-message" class="glass-box">
+        <h2>جان و جهان مه! ❤️</h2>
+        <p>مه هم توره بیشتر از هر کسی در این دنیا دوست دارم. <br>
+        تو قشنگ‌ترین دلیل خنده‌های مه هستی و زندگی بدون تو برایم هیچ معنایی نداره. <br>
+        تشکر که به تمام این قول‌ها بلی گفتی، قندولک مه! 😘<br><br>
+        حالا سر دکمه پایین کلیک کو و بیا در وتساپ، تا اونجه هم برایم بگویی که چقدر دوستم داری!</p>
+        
+        <!-- دکمه واتس‌اپ با دستور قطعی برای دور زدن محدودیت‌ها -->
+        <button onclick="openWhatsApp()" class="wa-link">پیام دادن در وتساپ 💬</button>
+    </div>
+
+    <script>
+        // لیست عکس‌های پس‌زمینه عاشقانه و بدون انسان
+        const backgrounds = [
+            "url('https://images.unsplash.com/photo-1518192161696-19f66102a9a5?auto=format&fit=crop&w=1600&q=80')", // 0: قلب‌های بلوری
+            "url('https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=1600&q=80')", // 1: گل‌های رز سرخ
+            "url('https://images.unsplash.com/photo-1505909182942-e2f09aee3e89?auto=format&fit=crop&w=1600&q=80')", // 2: شکوفه‌های صورتی
+            "url('https://images.unsplash.com/photo-1520052205864-92d242b3a4e5?auto=format&fit=crop&w=1600&q=80')", // 3: تکسچر ملایم صورتی
+            "url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1600&q=80')", // 4: کلوزآپ گل رز
+            "url('https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=1600&q=80')", // 5: نورهای عاشقانه در باران
+            "url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1600&q=80')", // 6: نوشته نئونی عشق روی دیوار
+            "url('https://images.unsplash.com/photo-1496843916299-5904cb0c8e17?auto=format&fit=crop&w=1600&q=80')", // 7: شکوفه‌های گیلاس
+            "url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1600&q=80')"  // نهایی: گلبرگ‌های رز سرخ
+        ];
+
+        function nextStep(step) {
+            document.querySelectorAll('.step').forEach(s => s.style.display = 'none');
+            document.getElementById('step-' + step).style.display = 'flex';
+            // تغییر عکس پس‌زمینه
+            document.body.style.backgroundImage = backgrounds[step];
+        }
+
+        function showFinal() {
+            document.querySelectorAll('.step').forEach(s => s.style.display = 'none');
+            document.getElementById('final-message').style.display = 'block';
+            // عکس پس‌زمینه مرحله آخر
+            document.body.style.backgroundImage = backgrounds[8];
+        }
+
+        function openWhatsApp() {
+            // باز کردن قطعی برنامه وتساپ
+            window.top.location.href = "https://wa.me/93785454086";
+        }
+
+        // منطق فرار کردن دکمه‌ها
+        document.querySelectorAll('.runaway').forEach(btn => {
+            btn.addEventListener('mouseover', moveButton);
+            btn.addEventListener('touchstart', moveButton);
+        });
+
+        function moveButton(e) {
+            e.preventDefault();
+            const btn = e.target;
+            const maxX = window.innerWidth - btn.clientWidth - 30;
+            const maxY = window.innerHeight - btn.clientHeight - 30;
+            
+            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+            
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+    </script>
+</body>
+</html>
